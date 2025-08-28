@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elastic-like Web Crawler Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.BACKEND_URL = 
+      (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+        ? "http://localhost:8000"
+        : `${location.protocol}//${location.hostname}:8000`;
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Elastic-like Web Crawler Demo</h1>
+
+    <section class="card">
+      <h2>Backend Health</h2>
+      <button id="checkHealth" type="button">Check</button>
+      <pre id="healthOut"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Start Crawl</h2>
+      <label>Seed URLs (comma-separated)</label>
+      <input id="seedUrls" placeholder="https://example.com, https://docs.example.com" />
+      <div class="grid">
+        <div>
+          <label>Max Depth (0–3)</label>
+          <input id="maxDepth" type="number" min="0" max="3" value="1" />
+        </div>
+        <div>
+          <label>Same Domain Only</label>
+          <select id="sameDomain">
+            <option value="true" selected>true</option>
+            <option value="false">false</option>
+          </select>
+        </div>
+        <div>
+          <label>Delay (s)</label>
+          <input id="delay" type="number" min="0" max="5" step="0.1" value="0.5" />
+        </div>
+      </div>
+      <button id="startCrawl" type="button">Start</button>
+      <pre id="crawlOut"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Crawl Status</h2>
+      <input id="jobId" placeholder="job-..." />
+      <button id="checkJob" type="button">Check Status</button>
+      <pre id="statusOut"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Search</h2>
+      <input id="query" placeholder="Search..." />
+      <button id="doSearch" type="button">Search</button>
+      <ul id="results"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
